@@ -1,0 +1,122 @@
+/* ── Video showcase ───────────────────────────────────────────────────── */
+.video-sec { padding: 30px 0 90px; position: relative; }
+
+.video-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+.video-head h2 span { color: var(--amber); }
+.video-head p { color: var(--fg-2); font-size: 15px; line-height: 1.6; max-width: 420px; justify-self: end; }
+
+.video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+/* ── Video card ──────────────────────────────────────────────────────── */
+.vcard {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0d0a07;
+  aspect-ratio: 4/5;
+  cursor: pointer;
+  transition: .25s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.vcard:hover {
+  border-color: var(--line-2);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 60px -20px var(--amber-glow);
+}
+
+.vcard .poster { position: absolute; inset: 0; background: linear-gradient(180deg, #15110a 0%, #0a0806 100%); overflow: hidden; }
+.vcard .poster::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255,180,90,0.18), transparent 70%);
+}
+.vcard .poster-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,180,90,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,180,90,0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+}
+
+.vcard .vis { position: absolute; left: 0; right: 0; top: 0; bottom: 38%; display: flex; align-items: center; justify-content: center; z-index: 2; }
+
+.vcard .tag {
+  position: absolute; top: 14px; left: 14px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 9px 5px 8px;
+  border-radius: 999px;
+  background: rgba(10,8,6,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-2);
+  font-family: 'Roboto Mono'; font-size: 10px; color: var(--fg-2);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.vcard .tag .pip { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 6px var(--amber-glow); }
+
+.vcard .dur {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  font-family: 'Roboto Mono'; font-size: 10.5px; color: var(--fg-2);
+  padding: 5px 9px; border-radius: 999px;
+  background: rgba(10,8,6,0.7); backdrop-filter: blur(8px);
+  border: 1px solid var(--line-2);
+}
+
+.vcard .play-sm {
+  position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%);
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--amber), var(--amber-1));
+  display: grid; place-items: center;
+  color: #1a0d05; z-index: 4;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 16px 32px -8px var(--amber-glow), 0 0 0 9px rgba(255,180,90,0.08);
+  transition: .2s;
+}
+.vcard:hover .play-sm { transform: translate(-50%, -50%) scale(1.08); }
+.vcard .play-sm svg { margin-left: 3px; }
+
+.vcard .body {
+  position: relative; z-index: 3;
+  padding: 20px 20px 22px;
+  background: linear-gradient(180deg, transparent 0%, rgba(13,10,7,0.85) 28%, #0d0a07 60%);
+  height: 42%;
+}
+.vcard .body h4 { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; }
+.vcard .body p  { color: var(--fg-3); font-size: 12.5px; line-height: 1.5; }
+.vcard .body .by {
+  margin-top: 10px;
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Roboto Mono'; font-size: 10.5px; color: var(--fg-3);
+}
+.vcard .body .by .avx {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), var(--amber-2));
+  color: #1a0d05;
+  display: grid; place-items: center;
+  font-size: 9px; font-weight: 700;
+}
+
+/* per-card visual content */
+.vis-candles { width: 80%; height: 60%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; opacity: .7; }
+.vis-candles .vc { width: 6px; border-radius: 1px; }
+.vis-candles .vc.up { background: linear-gradient(180deg, var(--amber), var(--amber-2)); box-shadow: 0 0 8px var(--amber-glow); }
+.vis-candles .vc.dn { background: rgba(255,180,90,0.25); }
+.vis-spark { width: 80%; height: 50%; }
+.vis-bars  { width: 78%; height: 55%; display: flex; align-items: flex-end; justify-content: space-between; gap: 8%; }
+.vis-bars .bb {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, var(--amber), var(--amber-2));
+  box-shadow: 0 0 12px var(--amber-glow);
+}

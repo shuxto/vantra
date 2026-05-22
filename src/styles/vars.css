@@ -1,0 +1,17 @@
+:root {
+  --bg:         #0a0806;
+  --bg-1:       #100c08;
+  --bg-2:       #15110b;
+  --line:       rgba(255,180,90,0.08);
+  --line-2:     rgba(255,180,90,0.16);
+  --fg:         #f4ece0;
+  --fg-2:       #bfb4a3;
+  --fg-3:       #7a7160;
+  --amber:      oklch(0.74 0.17 55);
+  --amber-1:    oklch(0.65 0.19 45);
+  --amber-2:    oklch(0.5 0.18 35);
+  --amber-glow: oklch(0.74 0.2 55 / 0.55);
+  --green:      oklch(0.78 0.16 150);
+  --red:        oklch(0.68 0.2 25);
+  --radius:     14px;
+}
